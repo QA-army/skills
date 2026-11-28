@@ -69,6 +69,13 @@ qa-army tests run --test tst_... --wait --json
 Report the Project ID, Test ID, Run ID, terminal status, outcome summary, and
 live Test Run URL when present.
 
+## Pull request testing
+
+For new PR testing, start with the GitHub repository in Project Integrations.
+Use [the PR setup and Regression selection guide](references/capabilities.md#github-first-pr-setup-and-regression-selection)
+to inspect deployment-watch and Dynamic settings, preserve existing selections,
+and follow the QA.army comment if the preview requires Vercel access.
+
 ## Missing operations
 
 Recognized competitor-parity commands that lack a production QA.army API return

@@ -45,23 +45,34 @@ Use `qa-army memories list --project prj_...` to read scoped knowledge. `create`
 
 Use an authenticated user session or profile API key. Setup-only WorkOS agent credentials do not authorize memory management. Treat observations as historical evidence, requirements as intended behavior, and document imports as proposals requiring review. Never store credentials. Memory usage does not establish correctness or prove improvement.
 
-## Existing deployment watch
+## GitHub-first PR setup and Regression selection
 
-A claimed agent acting for a Workspace Owner can read an existing connected
+Connect the repository in Project Integrations. A new watch selects the
+first 10 eligible saved Tests using the Project's existing order, or all
+eligible Tests if fewer exist. QA.army freezes this selection for the PR
+commit. New onboarding also enables Dynamic tests by default. Execution still
+requires a qualified preview, isolation, and available Workspace Runs.
+
+A claimed agent acting for a Workspace Owner can read the existing connected
 GitHub watch with `prs watch --integration <integrationId>` and update it with
-`prs watch-update --integration <integrationId> --input <JSON>`. Send the full
-`{repository_id, test_group_ids, enabled}` body, preserving the existing numeric
-repository ID string and all Groups not intentionally removed. Groups must belong
-to that Project. Read back the result; do not automatically retry an uncertain
-write or treat saved configuration as a Run result. MCP 0.1.4 exposes `prs.watch`
-and `prs.watch_update`. Integration creation, consent, and dynamic PR settings
-remain separate operations.
+`prs watch-update --integration <integrationId> --input <JSON>`. Send
+`{repository_id, enabled}` to keep its configured selection. Add the complete
+`test_group_ids` list only to change its selection to specific same-Project
+Groups. Preserve the existing numeric repository ID as a string. Read back
+`regression_selection` when the server returns it. MCP equivalents are
+`prs.watch` and `prs.watch_update`.
+
+Repository connection and authorized Vercel consent happen in Project
+Integrations. If the sticky PR comment prompts **Connect Vercel** or
+**Reconnect Vercel** for a matching preview, follow that action. Read back
+uncertain configuration writes before retrying. Use Run results and evidence
+to verify coverage.
 
 ## Dynamic PR Tests assisted pilot — DOGFOOD-PENDING
 
 When the Workspace is enrolled and the installed CLI supports them, a governed claimed WorkOS agent can read reports with `qa-army prs list --project prj_...` and `prs get --verification prv_...`, and explicitly request a new attempt with `prs rerun --verification prv_... --request-key rerun-pr-001`. MCP equivalents are `prs.list`, `prs.get`, and `prs.rerun`. The server checks the claiming user's current Workspace access and retains preview qualification, current-revision checks, idempotency and Run limits. This permission does not include dynamic settings, configuration, usage, cancellation or promotion; those require a supported user session or profile credential. Deployment-watch permissions are separate.
 
-`prs settings` and `prs configure` use an existing integration ID. Configuration is owner-only and requires the selected GitHub repository, selected Vercel Project, sandbox confirmation, and any required sandbox accounts. Restricted agent setup credentials cannot manage the pilot.
+`prs settings` and `prs configure` use an existing integration ID. Owners can use these commands to inspect or change existing Dynamic settings. Preserve deliberate settings and any required sandbox confirmation or accounts. Restricted agent setup credentials cannot manage Dynamic settings.
 
 Cancellation, explicit rerun and regression promotion use `prs cancel`, `prs rerun` and `prs promote` with a stable `--request-key`. A rerun may consume up to three new Runs; explain that before requesting one. Never retry an ambiguous target mutation automatically. Generated Tests are immutable; promotion creates an editable copy in the chosen group. Do not call missing coverage, infrastructure errors or absent evidence a pass. Pilot thresholds are targets, not proven results.
 

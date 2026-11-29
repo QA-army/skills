@@ -32,8 +32,10 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 
 - **Control plane adapters:** Pair these skills with [`QA-army/cli`](https://github.com/QA-army/cli) (`qa-army` / `qa`) or [`QA-army/mcp`](https://github.com/QA-army/mcp) (`stdio` MCP server).
 - **Rung 0 — Open Source (`$0` MIT):** [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (local UI, `Temporal`, memory, `e2e`/`Midscene` runners) + [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) (`odr` `$0` browser, iOS Simulator, and Android sessions).
-- **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** `$0` Free (`10` saved Tests + `100` one-time Runs), Starter (`$39/mo`), Pro (`$149/mo`), and Dedicated 24/7 Agent (`$499/mo`).
+- **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** Free, Hobby, Startup, and Boost.
 - **Rung 4 — Perirun Sovereign Edge ([perirun.com](https://perirun.com)):** Air-gapped perimeter verification inside your own VPC or on-prem hardware (`Talk to us`).
+
+Approved Cloud rollout terms are Free ($0, 10 saved Tests, 100 lifetime Cloud Runs), Hobby ($39/month or $390/year, 150 Runs/month), Startup ($149/month or $1,490/year, 500 Runs/month), and Boost ($499/month or $4,990/year, 2,000 Runs/month). Read your Workspace’s current allowance and the [Plans and Usage guide](https://docs.qa.army/account/plans-and-usage) before asking a user to start Runs. The approved wallet charges 1 Run for Web up to five minutes, 2 for Mobile and 5 for a completed opt-in Verified Fix Draft PR.
 
 ## Contributing
 

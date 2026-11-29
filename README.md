@@ -1,11 +1,42 @@
-# QA.army skills
+# QA.army Skills
 
-Public agent instructions for using QA.army and authoring Tests.
+Installable **Agent Skills (`SKILL.md`)** and shared setup contracts for [QA.army](https://www.qa.army/) (built by [Perirun](https://perirun.com)). MIT licensed.
 
-- [CLI skill](skills/qa-army-cli/SKILL.md): authentication, supported commands, Runs, and results.
-- [Test-writing skill](skills/qa-army-test-writing/SKILL.md): ordered steps, assertions, and evidence.
-- [Shared setup prompt](contracts/setup-pr-qa.md): canonical product/marketing handoff.
+Compatible with `gh skill install`, `npx skills add`, Claude Code (`.claude/skills/`), OpenAI Codex (`.codex/skills/`), Cursor, GitHub Copilot (`.github/skills/`), and Windsurf.
 
-Read [AGENTS.md](AGENTS.md). Validate commands against the current CLI/MCP/API and run consuming parity checks when shared contracts change. This repo has no npm build; private runtime skills and credentials belong elsewhere.
+## Install
 
-Codex: open this repo folder as the project and select Worktree from `main`. `.codex/environments/environment.toml` provides setup, cleanup, and actions; dependency installation is explicit.
+```sh
+# GitHub CLI
+gh skill install QA-army/skills
+
+# Or Vercel / Agent Skills CLI
+npx skills add QA-army/skills
+```
+
+Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.army/skill.md) or paste [contracts/setup-pr-qa.md](contracts/setup-pr-qa.md).
+
+## Included skills and contracts
+
+| Artifact | Path | Purpose | Status |
+| --- | --- | --- | --- |
+| **QA.army CLI skill** | [`skills/qa-army-cli/SKILL.md`](skills/qa-army-cli/SKILL.md) | Agent authentication (`qa-army auth agent-register`), capability discovery, Project/Group/Test lifecycle, and terminal Run receipts | **Available** |
+| **Test-writing skill** | [`skills/qa-army-test-writing/SKILL.md`](skills/qa-army-test-writing/SKILL.md) | Selecting one high-value user journey, separating `act` from observable `assert` steps, keeping secrets in Test Accounts, and saving via OpenAPI | **Available** |
+| **Agentic PR QA setup contract** | [`contracts/setup-pr-qa.md`](contracts/setup-pr-qa.md) | One-approval setup prompt for QA.army Cloud (`$0` Free plan: **10 saved Tests + 100 one-time Runs**, no credit card) | **Available** |
+| **Self-hosted Rung 0 skill** | `skills/qa-army-self-host/SKILL.md` | Booting self-hosted MIT [`QA-army/qa.army`](https://github.com/QA-army/qa.army) + [`open-device-router`](https://github.com/QA-army/open-device-router) (`odr`) locally at `$0` | **Planned (with `qa.army` `v0.1`)** |
+| **PR regression & Fix-PR triage skill** | `skills/qa-army-pr-triage/SKILL.md` | Inspecting PR failure receipts and reviewing server-verified draft fix PRs before human merge | **Planned (rollout)** |
+
+## How `skills` fits in the QA.army & Perirun surface
+
+`QA-army/skills` stays a standalone, zero-build repository so coding agents can mount `skills/*/SKILL.md` cleanly without cloning worker or browser code:
+
+- **Control plane adapters:** Pair these skills with [`QA-army/cli`](https://github.com/QA-army/cli) (`qa-army` / `qa`) or [`QA-army/mcp`](https://github.com/QA-army/mcp) (`stdio` MCP server).
+- **Rung 0 — Open Source (`$0` MIT):** [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (local UI, `Temporal`, memory, `e2e`/`Midscene` runners) + [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) (`odr` `$0` browser, iOS Simulator, and Android sessions).
+- **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** `$0` Free (`10` saved Tests + `100` one-time Runs), Starter (`$39/mo`), Pro (`$149/mo`), and Dedicated 24/7 Agent (`$499/mo`).
+- **Rung 4 — Perirun Sovereign Edge ([perirun.com](https://perirun.com)):** Air-gapped perimeter verification inside your own VPC or on-prem hardware (`Talk to us`).
+
+## Contributing
+
+Read [SOUL.md](SOUL.md) and [AGENTS.md](AGENTS.md). Validate every documented command, flag, and endpoint against [`QA-army/cli`](https://github.com/QA-army/cli), [`QA-army/mcp`](https://github.com/QA-army/mcp), and `https://api.qa.army/v1/openapi.json`, and run consuming parity checks whenever shared contracts change. This repository has no npm build; never place credentials or private runtime instructions here.
+
+Codex: open this repo folder as the project and select Worktree from `main`. `.codex/environments/environment.toml` provides setup, cleanup, and actions.

@@ -1,21 +1,23 @@
-# Skills — agent guidance
+# AGENTS.md — `QA-army/skills`
 
-**Be a doer.** Inspect, implement, test, review, merge, deploy or publish when needed, and verify the requested outcome. Fix failures and continue until delivered or concretely blocked; a plan, PR, or green build alone is not completion.
+Operating contract for coding agents and maintainers working in `QA-army/skills` (built by [Perirun](https://perirun.com) for [QA.army](https://www.qa.army/)). Read [SOUL.md](SOUL.md) first.
 
-If an ancestor contains `.qa-army-workspace`, read its `AGENTS.md` first. Otherwise, this repo stands alone.
+## Scope and repository structure
 
-- Own public workflows and the shared setup prompt in `contracts/setup-pr-qa.md`.
-- Describe supported platform/CLI/MCP behavior. Never invent credentials, tenant scope, permissions, or successful results.
-- Keep commands, tool names, links, and examples current; coordinate shared prompt changes and revision pins with product and marketing.
-- Review the final diff on a clean branch from current main. Use consuming parity checks for contract changes; there is no npm build or CI workflow here.
-- Keep secrets and private runtime/operational instructions out of this public repo.
+`QA-army/skills` is the standalone, zero-build public repository for installable Agent Skills and shared setup prompts:
 
-- Require saved QA.army E2E coverage for affected customer flows across repositories. Customer-behavior changes also require relevant, nonempty, passing dynamic coverage; disabled generation, planning failure, and `NO_TESTS` do not satisfy it. For documentation/tooling-only changes, record explicit applicability and verify the affected documentation, installation, or release journey. Preserve every required CI gate; applicability must not be inferred from candidate prose or an empty suite.
-- Bind acceptance to the exact candidate revision/artifact, target, immutable Test version, and canonical Run/attempt. Inspect screenshots/results/evidence and verify cleanup; refresh acceptance when the head or receiving composition changes. Add only E2E tests going forward; maintain existing checks. Email/OTP acceptance requires safe screenshots. Missing deployment binding or evidence is a blocker, never a pass.
+1. **Standard `skills/<skill-name>/SKILL.md` layout:** Keep every skill directly discoverable by `gh skill install QA-army/skills`, `npx skills add QA-army/skills`, Claude Code, Codex, Cursor, and GitHub Copilot, with valid YAML frontmatter (`name`, `description`, `license`).
+2. **Shared setup contract (`contracts/setup-pr-qa.md`):** Canonical handoff prompt shared across product onboarding and marketing surfaces, including exact Free-plan terms (`10` saved Tests total and `100` one-time Runs total, `$0`, no credit card).
+3. **Cross-rung alignment:** Keep skill instructions accurate for `https://api.qa.army` Cloud today, and add Rung 0 local [`QA-army/qa.army`](https://github.com/QA-army/qa.army) / [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) workflows only as their matching CLI/MCP/OpenAPI endpoints ship.
 
-## Direction
+## Non-negotiable rules
 
-- Build a better product than [TesterArmy](https://tester.army/); read its [blog](https://tester.army/blog) for product guidance and verify ideas against customer needs.
-- Get funding through shipped value, measurable traction, and repeatable demos backed by real evidence. Never invent results.
-- QA.army is the first customer: use the same product, permissions, integrations, and release journeys customers use; turn findings into general fixes.
-- Build for SaaS, web, mobile, and desktop customers across domains. Customer URLs, IDs, selectors, and workflows belong in configuration or Tests, never product-code special cases. Do not overbuild unrequested abstractions.
+1. **Document only shipped, verified behavior.** Every CLI command, MCP tool name, REST path, and JSON payload in `skills/**` and `contracts/**` must exist in released [`QA-army/cli`](https://github.com/QA-army/cli), [`QA-army/mcp`](https://github.com/QA-army/mcp), or `https://api.qa.army/v1/openapi.json`. Mark upcoming skills or flags explicitly as `planned` or `DOGFOOD-PENDING` — never instruct an agent to call internal endpoints (such as `test-generations`) or unshipped flags.
+2. **Enforce observable assertions and receipt verification.** Every test-authoring skill must separate `act` from observable `assert` outcomes, forbid selector brittle coupling, forbid mocking inaccessible boundaries as end-to-end passes, and require terminal Run receipts with screenshots before reporting success.
+3. **Zero secrets in prompts, tests, or git.** Instruct agents to use the native credential store (`qa-army auth agent-register`), governed runtime environment variables, and assigned `account_id` Test Accounts — never raw passwords, OTP secrets, WorkOS codes, or bearer tokens in Test JSON, CLI arguments, or logs.
+4. **Public hygiene.** Keep internal workstation paths, customer names, private runbooks, and cloud account details strictly out of this repository.
+5. **Parity sync.** When `skills/qa-army-cli/` changes here, synchronize the bundled `skills/qa-army-cli/` copy in `QA-army/cli` and verify `qa.army/skill.md` / `contracts/setup-pr-qa.md` consumers.
+
+## Validation before completion
+
+Inspect `git diff` on a clean branch from `main`, verify YAML frontmatter on every `SKILL.md`, confirm every referenced CLI subcommand against `QA-army/cli/docs/CAPABILITIES.md`, and check all links before opening or merging a pull request.

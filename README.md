@@ -35,7 +35,7 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 - **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** Free, Hobby, Startup, and Boost.
 - **Rung 4 — Perirun Sovereign Edge ([perirun.com](https://perirun.com)):** Air-gapped perimeter verification inside your own VPC or on-prem hardware (`Talk to us`).
 
-Planned Cloud pricing: Free ($0, 10 saved Tests, 100 lifetime Cloud Runs), Hobby ($39/month or $390/year, 150 Runs/month), Startup ($149/month or $1,490/year, 500 Runs/month), and Boost ($499/month or $4,990/year, 2,000 Runs/month). Every plan includes unlimited Workspaces and Projects. Paid plans are request-only until the product enforces these terms. Read your Workspace’s current allowance and the [Plans and Usage guide](https://docs.qa.army/account/plans-and-usage) before asking a user to start Runs. The approved wallet charges 1 Run for Web up to five minutes, 2 for Mobile and 5 for an opt-in Verified Fix Draft PR.
+Planned Cloud pricing: Free ($0, 10 saved Tests, 100 lifetime Cloud Runs), Hobby ($39/month or $390/year, 150 Runs/month), Startup ($159/month or $1,590/year, 500 Runs/month), and Boost ($699/month or $6,990/year, 2,100 Runs/month). Every plan includes unlimited team members, Workspaces and Projects. For a dedicated VPC or a custom enterprise plan, talk to us at hello@qa.army. Paid plans are request-only until the product enforces these terms. Read your Workspace’s current allowance and the [Plans and Usage guide](https://docs.qa.army/account/plans-and-usage) before asking a user to start Runs. The approved wallet charges 1 Run for Web up to five minutes, 2 for Mobile and 5 for an opt-in Verified Fix Draft PR.
 
 ## Contributing
 

@@ -9,6 +9,9 @@ Use [auth.md](https://qa.army/auth.md) for authentication and the
 [OpenAPI contract](https://api.qa.army/v1/openapi.json) for API mechanics.
 This skill governs test selection, instructions, and evidence.
 
+- Do not automatically retry an ambiguous or mutating action.
+- If the claim link expires before the user approves it, get a fresh link for the same registration (`qa-army auth agent-claim --new-link true`); do not register again.
+
 ## Choose one useful Test
 
 Inspect the requirements, relevant code or diff, existing coverage, and target

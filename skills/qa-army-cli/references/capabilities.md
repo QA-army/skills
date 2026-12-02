@@ -1,25 +1,38 @@
 # QA.army CLI capability map
 
-Use `qa-army capabilities --json` as the runtime authority. This reference
-explains the intended mapping.
+This reference is for the [CLI 0.2.12 release](https://github.com/QA-army/cli/releases/tag/v0.2.12).
+Check `qa-army capabilities --json` and `qa-army docs <topic> --json` on
+the installed binary.
 
 ## Available
 
 | Area | Commands |
 | --- | --- |
-| Identity | `auth agent-register`, `status`, `logout`, `signout` |
+| Identity | `auth agent-register --email`, `auth status`, `auth logout`, `status`, `logout`, `signout` |
 | First setup | `setup`, `create test` |
 | Workspaces | `list`, `create`, `get`, `update` |
 | Projects | `list`, `create`, `star`, `unstar` |
+| Membership | `members list`, `invitations create` |
 | Test Groups | `list`, `get`, `create`, `update`, `run` (explicit selection, 0.2.10+) |
 | Tests | `list`, `get`, `create`, `update`, `archive`, `delete`, `run` |
 | Runs | `list`, `create`, `get`, `start`, `watch`, `wait`, `cancel`, `evidence` (0.2.10+) |
+| Evidence bytes | `evidence download --evidence` with `--output` to a new file |
+| Native build registration | `builds list`, `builds reserve`, `builds complete` |
 | Deployment watch | `prs watch`, `prs watch-update` (0.2.11+, existing connected GitHub watch, Workspace Owner) |
 | Account | `api-keys list`, `api-keys create`, `api-keys revoke` |
 
 `tests run` queues one durable saved Test in QA.army cloud. `--wait` returns the
-truthful terminal outcome. Local-browser, environment, and uploaded-app
-variants remain unavailable.
+terminal outcome. Use `--test` for the Test ID. With `--wait`, the optional
+`--timeout` (1,000–3,600,000 ms) and `--interval` (100–30,000 ms) control
+polling. The same bounds apply to `runs wait --run`. Use `runs watch --run`
+with optional `--after` for lifecycle events. Use `runs list --test` with
+optional `--trigger manual` or `--trigger deploy`, `--limit` (1–50, default 20)
+and `--before` from the previous page. Local-browser, environment and
+uploaded-app flags are capability requests.
+
+`tests archive --test` requires the current `--version`. The CLI also accepts
+`tests delete --test` and fetches the version before sending the same archive
+request. This requires server permission to archive.
 
 ## [request capability]
 
@@ -41,7 +54,13 @@ capability receipt so product work can add the correct server-owned contract.
 
 ## Product memory (release validation pending)
 
-Use `qa-army memories list --project prj_...` to read scoped knowledge. `create` accepts `--input` JSON; `update`, `approve`, `reject`, and `archive` require `--memory mem_... --version N`. `settings` accepts `{ "auto_learn": true }`; `graph`, `summary`, `import`, and `history` use the same Project. `clear` archives Project memory and disables automatic updates.
+Use `qa-army memories list --project prj_...` to read scoped knowledge. Every
+Memory command takes `--project`. Use `--input` JSON with `create`, `update`,
+`settings` and `import`. The `update`, `approve`, `reject`, and `archive`
+commands require `--memory mem_... --version N`. The `delete` alias also sends
+an archive decision. `settings` accepts `{ "auto_learn": true }`. Use `graph`
+or `summary` to inspect existing records, and `history` to propose Memory from
+recent Runs. `clear` archives Project Memory and disables automatic updates.
 
 Use an authenticated user session or profile API key. Setup-only WorkOS agent credentials do not authorize memory management. Treat observations as historical evidence, requirements as intended behavior, and document imports as proposals requiring review. Never store credentials. Memory usage does not establish correctness or prove improvement.
 
@@ -57,13 +76,33 @@ write or treat saved configuration as a Run result. MCP 0.1.4 exposes `prs.watch
 and `prs.watch_update`. Integration creation, consent, and dynamic PR settings
 remain separate operations.
 
-## Dynamic PR Tests assisted pilot — DOGFOOD-PENDING
+## Dynamic PR Tests and approval links
 
-When the Workspace is enrolled and the installed CLI supports them, a governed claimed WorkOS agent can read reports with `qa-army prs list --project prj_...` and `prs get --verification prv_...`, and explicitly request a new attempt with `prs rerun --verification prv_... --request-key rerun-pr-001`. MCP equivalents are `prs.list`, `prs.get`, and `prs.rerun`. The server checks the claiming user's current Workspace access and retains preview qualification, current-revision checks, idempotency and Run limits. This permission does not include dynamic settings, configuration, usage, cancellation or promotion; those require a supported user session or profile credential. Deployment-watch permissions are separate.
+For a qualifying Project, a governed claimed WorkOS agent can read reports with
+`qa-army prs list --project prj_...` and `prs get --verification prv_...`, and
+request an explicit new attempt with
+`prs rerun --verification prv_... --request-key rerun-pr-001`.
+MCP equivalents are `prs.list`, `prs.get`, and `prs.rerun`. The server checks
+the claiming user's current Workspace access, preview and revision
+qualification, idempotency and Run limits.
 
-`prs settings` and `prs configure` use an existing integration ID. Configuration is owner-only and requires the selected GitHub repository, selected Vercel Project, sandbox confirmation, and any required sandbox accounts. Restricted agent setup credentials cannot manage the pilot.
+Use a supported user session or profile credential for dynamic settings,
+configuration, usage, cancellation, and promotion. Read settings with
+`prs settings --integration int_...` and usage with `prs usage --workspace wsp_...`.
+The Workspace Owner configures an existing GitHub and Vercel integration with
+`prs configure --integration int_... --request-key configure-pr-001 --input <JSON>`.
+The body has `enabled`, `max_tests` (1–3), `test_account_ids` (up to three
+unique assigned sandbox accounts), and `sandbox_confirmed`.
 
-Cancellation, explicit rerun and regression promotion use `prs cancel`, `prs rerun` and `prs promote` with a stable `--request-key`. A rerun may consume up to three new Runs; explain that before requesting one. Never retry an ambiguous target mutation automatically. Generated Tests are immutable; promotion creates an editable copy in the chosen group. Do not call missing coverage, infrastructure errors or absent evidence a pass. Pilot thresholds are targets, not proven results.
+Both `prs cancel` and `prs rerun` require `--verification` and a stable
+`--request-key`. Promotion also takes `--test` and `--group` and creates an
+editable copy of an immutable generated Test. A rerun can consume up to three
+new Runs. Explain the cost and reconcile uncertain results before any retry.
+
+`prs approval-links --project prj_...` and `prs.approval_links` require a
+supported user access token. The response covers up to 10 QA-observed PRs.
+Return the server's links, QA state, freshness, reasons and truncation.
+Reviewers own approval and merge decisions.
 
 ## Daily clarification (release validation pending)
 

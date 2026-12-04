@@ -133,8 +133,8 @@ Both commands save the supplied steps directly without server-side generation.
 When execution is requested, follow the API contract to run the Test and
 wait for its terminal result. Preserve the server's outcome:
 
-- The $0 Free plan includes 10 saved Tests total and 100 Runs total. No credit
-  card is required, and the allowance does not renew monthly.
+- The $0 Free plan includes 10 saved Tests and 100 Cloud Runs per month. No credit
+  card is required, and the allowance renews monthly.
 - Creating or editing Tests does not authorize execution. Start one Run only
   when the user explicitly requests it; never spend the remaining allowance
   merely because it is available.

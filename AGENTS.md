@@ -13,7 +13,7 @@ Operating contract for coding agents and maintainers working in `QA-army/skills`
 `QA-army/skills` is the standalone, zero-build public repository for installable Agent Skills and shared setup prompts:
 
 1. **Standard `skills/<skill-name>/SKILL.md` layout:** Keep every skill directly discoverable by `gh skill install QA-army/skills`, `npx skills add QA-army/skills`, Claude Code, Codex, Cursor, and GitHub Copilot, with valid YAML frontmatter (`name`, `description`, `license`).
-2. **Shared setup contract (`contracts/setup-pr-qa.md`):** Canonical handoff prompt shared across product onboarding and marketing surfaces, including exact Free-plan terms (`10` saved Tests total and `100` one-time Runs total, `$0`, no credit card).
+2. **Shared setup contract (`contracts/setup-pr-qa.md`):** Canonical handoff prompt shared across product onboarding and marketing surfaces, including exact Free-plan terms (`10` saved Tests and `100` Cloud Runs per month, `$0`, no credit card, renews monthly).
 3. **Cross-rung alignment:** Keep skill instructions accurate for `https://api.qa.army` Cloud today, and add Rung 0 local [`QA-army/qa.army`](https://github.com/QA-army/qa.army) / [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) workflows only as their matching CLI/MCP/OpenAPI endpoints ship.
 
 ## Non-negotiable rules

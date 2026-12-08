@@ -2,8 +2,8 @@
 
 Paste this prompt into your coding agent for this project. Authentication details,
 including the short-lived user-code handoff, live in [auth.md](https://qa.army/auth.md).
-The $0 Free plan includes 10 saved Tests and 100 Cloud Runs per month. No credit
-card is required, and the allowance renews monthly. This prompt requests one initial
+The $0 Free plan includes 10 saved Tests and 100 one-time Cloud Runs. No credit
+card is required. This prompt requests one initial
 Run; additional capabilities can be added explicitly. This setup targets Web
 applications. Native Android, iOS, and Desktop execution are not generally
 available; this prompt does not establish their launch readiness.

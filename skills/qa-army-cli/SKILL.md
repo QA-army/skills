@@ -101,3 +101,14 @@ enabled selected Test creates a normal Run; explain that consumption. Missing
 immutable version proof blocks start. Inspect partial receipts and reconcile
 known Run IDs before retrying with the same selection/key; do not silently
 resnapshot or retry uncertain mutations. A dispatch receipt is never a pass.
+
+## Cloud plan limits
+
+| Plan | Price | Included Cloud Runs | Saved Tests |
+| --- | --- | --- | --- |
+| Free | $0 (no card) | 100 one-time | 10 |
+| Hobby | $39/month ($390/year) | 150/month | Unlimited |
+| Startup | $149/month ($1,490/year) | 750/month | Unlimited |
+| Boost | $499/month ($4,990/year) | 3,000/month | Unlimited |
+
+Authoring and editing saved Tests do not consume Runs. Never exhaust the remaining Free or monthly allowance automatically without an explicit Run request.

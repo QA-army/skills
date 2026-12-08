@@ -22,7 +22,7 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 | --- | --- | --- | --- |
 | **QA.army CLI skill** | [`skills/qa-army-cli/SKILL.md`](skills/qa-army-cli/SKILL.md) | Agent authentication (`qa-army auth agent-register`), capability discovery, Project/Group/Test lifecycle, and terminal Run receipts | **Available** |
 | **Test-writing skill** | [`skills/qa-army-test-writing/SKILL.md`](skills/qa-army-test-writing/SKILL.md) | Selecting one high-value user journey, separating `act` from observable `assert` steps, keeping secrets in Test Accounts, and saving via OpenAPI | **Available** |
-| **Agentic PR QA setup contract** | [`contracts/setup-pr-qa.md`](contracts/setup-pr-qa.md) | One-approval setup prompt for QA.army Cloud (`$0` Free plan: **10 saved Tests + 100 Cloud Runs / month**, no credit card) | **Available** |
+| **Agentic PR QA setup contract** | [`contracts/setup-pr-qa.md`](contracts/setup-pr-qa.md) | One-approval setup prompt for QA.army Cloud (`$0` Free plan: **10 saved Tests + 100 one-time Cloud Runs**, no credit card) | **Available** |
 | **Self-hosted Rung 0 skill** | `skills/qa-army-self-host/SKILL.md` | Booting self-hosted MIT [`QA-army/qa.army`](https://github.com/QA-army/qa.army) + [`open-device-router`](https://github.com/QA-army/open-device-router) (`odr`) locally at `$0` | **Planned (with `qa.army` `v0.1`)** |
 | **PR regression & Fix-PR triage skill** | `skills/qa-army-pr-triage/SKILL.md` | Inspecting PR failure receipts and reviewing server-verified draft fix PRs before human merge | **Planned (rollout)** |
 
@@ -32,7 +32,7 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 
 - **Control plane adapters:** Pair these skills with [`QA-army/cli`](https://github.com/QA-army/cli) (`qa-army` / `qa`) or [`QA-army/mcp`](https://github.com/QA-army/mcp) (`stdio` MCP server).
 - **Rung 0 — Open Source (`$0` MIT):** [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (local UI, `Temporal`, memory, `e2e`/`Midscene` runners) + [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) (`odr` `$0` browser, iOS Simulator, and Android sessions).
-- **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** `$0` Free (`10` saved Tests + `100` Cloud Runs/mo), Hobby (`$39/mo`), Startup (`$149/mo`), and Boost (`$499/mo`).
+- **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** `$0` Free (`10` saved Tests + `100` one-time Cloud Runs), Hobby (`$39/mo`, `150` Runs/mo), Startup (`$149/mo`, `750` Runs/mo), and Boost (`$499/mo`, `3,000` Runs/mo).
 - **Rung 4 — Perirun Sovereign Edge ([perirun.com](https://perirun.com)):** Air-gapped perimeter verification inside your own VPC or on-prem hardware (`Talk to us`).
 
 ## Contributing

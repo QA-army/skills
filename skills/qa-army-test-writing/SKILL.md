@@ -11,6 +11,9 @@ Use [auth.md](https://qa.army/auth.md) for authentication and the
 A **Test author** is the QA engineer, developer, or QA.army agent who defines what to check and what counts as passing.
 QA.army also calls Tests *journeys* or *flows*. Describe the user's journey in the title and use **Test** when directing someone to the saved instructions.
 
+- Do not automatically retry an ambiguous or mutating action.
+- If the claim link expires before the user approves it, get a fresh link for the same registration (`qa-army auth agent-claim --new-link true`); do not register again.
+
 ## Choose one useful Test
 
 Inspect the requirements, relevant code or diff, existing coverage, and target

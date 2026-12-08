@@ -17,7 +17,10 @@ QA.army Projects, Tests, and cloud Runs.
 1. Run `qa-army status --json`.
 2. If no credential is available, follow `https://qa.army/auth.md` and run
    `qa-army auth agent-register --email <login-email>`. Give the user only the
-   claim link; read the one-time code from hidden stdin.
+   claim link; read the one-time code from hidden stdin. When the user is not at
+   this machine, add `--print-link`, send them the printed `verification_uri`,
+   then run `qa-army auth agent-claim` and pipe in the code they relay.
+   If the claim link expires before the user approves it, get a fresh link for the same registration (`qa-army auth agent-claim --new-link true`); do not register again.
 3. Run `qa-army capabilities --json` before assuming an operation exists.
 4. Prefer `qa-army setup` for first-time Project/Test creation and
    `qa-army tests run --test tst_... --wait` for durable regression coverage.
@@ -27,6 +30,8 @@ accessible Workspaces, resolve the Workspace the user named or the repository
 clearly identifies, and retry with `--workspace <workspaceId>`. Ask the user
 when the intended Workspace remains ambiguous. Never choose a different
 Workspace merely because it contains the same application URL.
+
+Do not automatically retry an ambiguous or mutating action.
 
 The CLI defaults to `https://api.qa.army`; do not synthesize Test Run URLs.
 Return the server-owned URL from the immediate `RUN_STARTED` receipt. Continue

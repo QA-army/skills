@@ -1,13 +1,15 @@
 ---
 name: qa-army-test-writing
 description: "Choose and write one meaningful plain-language QA.army Test for the most important user journey. Use during project setup or when turning a code change or reported failure into coverage."
+license: MIT
 ---
 
 # QA.army test writing
 
 Use [auth.md](https://qa.army/auth.md) for authentication and the
 [OpenAPI contract](https://api.qa.army/v1/openapi.json) for API mechanics.
-This skill governs test selection, instructions, and evidence.
+A **Test author** is the QA engineer, developer, or QA.army agent who defines what to check and what counts as passing.
+QA.army also calls Tests *journeys* or *flows*. Describe the user's journey in the title and use **Test** when directing someone to the saved instructions.
 
 ## Choose one useful Test
 
@@ -20,12 +22,17 @@ For initial setup, create one Test covering the application's primary value,
 not merely a successful login.
 
 Include cross-application boundaries when the outcome depends on them.
-If essential intent, access, or test data is missing, ask before continuing.
+Name the test data, the values and records the Test uses, and the state each item needs. An existing saved Test can be test data when the journey opens or edits it.
+Use an action-oriented Test title such as **Open Project Integrations**. If a required value, permission, or record is missing, check whether an authorized setup Step can supply it. Ask for the specific missing item when the Test cannot proceed.
 
 ## Write observable steps
 
-- State the environment, starting state, actor, and required test data.
-  Keep credentials out of instructions and evidence.
+- Name the **Environment** where the Test runs, such as QA.army Staging or PR #231 Preview. Use the actual PR number. Reserve *sandbox* for a stated isolation boundary, such as a browser session.
+- Name the **Test Account** the Test uses to sign in and the access it needs. For example, the Staging Sign-in Account needs access to a Project in the PR Testing Workspace. Quote the labels that actually appear on screen. Keep credentials out of instructions and Evidence.
+- Identify each **Test input** (for example, the website URL the user enters) and **starting condition** (the signed-in user can open a Project in the intended Workspace). A new user signs up. An existing user signs in. Either may see onboarding if setup is incomplete.
+- Name who performs any **setup step** and how. For **Open Project Integrations**, reuse a Project the Test Account can open. If the Workspace is empty and creation is authorized, the Test creates the Project during onboarding and verifies its name. For **Create your first Project**, creation is the behavior to check.
+- Distinguish the QA.army Project that owns the saved Test from a Project created inside the application during a Run. Use purpose-specific names such as **Integrations Test Project** for a reusable record and **Temporary Project for PR #231** for one this Run creates and will remove.
+- Identify a **handoff** by the named output a later Step uses. For example, verify the name of the created Project, then open that same Project. The **assertion** checks both the Project name and the Integrations heading.
 - Use ordered plain-language steps with one action or assertion per step.
   Describe visible controls rather than selectors.
 - Specify expected values or states. "Verify it works" is not an assertion.
@@ -142,10 +149,13 @@ wait for its terminal result. Preserve the server's outcome:
 - `PASSED`: every required expectation was observed and requested captures completed.
 - `FAILED`: the product violated an expectation.
 - `ERROR`: execution could not establish a trustworthy product result.
+- `CANCELLED`: the Run stopped before completion.
 
-Report the live Test Run URL, known environment and revision, expected versus
-observed behavior, and available evidence. For failures, identify the first
-broken step and reproduction steps.
+Report the Run URL, Environment, tested revision, expected and observed behavior, and the first Step that failed or stopped. Link the specific Evidence, such as the screenshot showing onboarding or the assertion result for the Integrations heading.
+For the QA.army check, report its overall verdict and the Regression and Dynamic results separately. Regression reruns saved Tests for known journeys. Dynamic checks behavior relevant to the change. Include each relevant Run's recorded result.
+
+Attribute a blocker to the operation that produced it. For example, a CLI response of `401` when listing Projects describes that CLI request. Establish the signed-in Test Account's access by executing its Test. A Staging CLI profile is named configuration, while a Staging CLI session is an authenticated sign-in.
+Identify the Workspace owner, Project creator, or setup job owner by their actual role. When a Project setup job supplies test data, give its invokable name and what it creates.
 
 Never turn missing evidence or unexecuted steps into a pass. If waiting ends
 before completion, report the last observed status; do not invent a terminal result.
@@ -160,9 +170,7 @@ Published requirements can inform expected behavior. Historical observations do 
 
 ## Preserve generated journeys
 
-Focused generation in the QA.army app may combine steps from several existing Tests when journey discovery is enabled. CLI/MCP save supplied steps; keep using their supported authoring operations, never internal generation endpoints.
-
-When reading or editing a generated Test, preserve its optional `journey` composition: exact source Test/step IDs and versions, inferred transitions, identity captures/checks, and unresolved prerequisites. Keep the original primitive types of cited fragments. An ACT's internal verification does not replace independent Verify or Screenshot steps.
+When editing a Test created with journey discovery in the QA.army app, preserve its optional `journey` metadata. It can identify source Steps from several Tests, their IDs and versions, inferred transitions, identity captures/checks, and unresolved prerequisites. Keep the original primitive types of cited fragments. CLI and MCP save the Steps you supply. Use their supported authoring operations. Keep independent Verify and Screenshot Steps alongside ACT's internal verification.
 
 Use `{{binding.name}}` only with a saved journey binding observed in an earlier enabled ACT or Verify step. Read a unique visible entity/account identifier, then compare the freshly observed identifier in the final Verify. Do not guess identities, copy expected values into observations, or treat prose such as “remember this game” as a binding. Credentials are never identity bindings.
 

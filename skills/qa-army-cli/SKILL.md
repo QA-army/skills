@@ -91,7 +91,7 @@ preparing the final QA result.
 
 ## Organize and inspect E2E evidence
 
-Use `groups list/create/get/update` for native Test Groups. Move a Test or change
+Use `groups list/create/get/update` for native Test Groups. Use `tests handoff-preview --test <testId> [--source-test <sourceTestId>]` and `tests handoff-mappings --test <testId>` to preview and inspect 1-hop verified step reuse (zero Runs charged), and `runs get --run <runId>` to read any recorded `handoff` receipt. Move a Test or change
 its enabled state with the current version and full `tests update` definition,
 preserving steps, settings and journey metadata. Each Test belongs to one Group.
 

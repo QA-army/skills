@@ -107,6 +107,18 @@ immutable version proof blocks start. Inspect partial receipts and reconcile
 known Run IDs before retrying with the same selection/key; do not silently
 resnapshot or retry uncertain mutations. A dispatch receipt is never a pass.
 
+## Intent System of Record & Policy Amendments
+
+```bash
+qa-army memories list --project prj_... --layer business --json
+qa-army memories code-map --project prj_... --json
+qa-army memories sla --project prj_... --json
+qa-army memories sla-update --project prj_... --input '{"target_screen_coverage_pct":80,"target_transition_coverage_pct":80,"freshness_window_hours":168,"block_pr_on_sla_breach":false}'
+qa-army memories refresh-summary --project prj_... --json
+qa-army memories ingest-signal --project prj_... --request-key sig-001 --input '{"source_provider":"POSTHOG","external_id":"drop-1","title":"Checkout drop","content":"Users abandon step 2","detected_drift":true}'
+qa-army prs amend-intent --verification prv_... --request-key amend-001 --input '{"head_sha":"<40-hex-sha>","decision":"AMEND_INTENT","rationale":"Approved checkout intent change."}'
+```
+
 ## Cloud plan limits
 
 | Plan | Price | Included Cloud Runs | Saved Tests |

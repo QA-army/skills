@@ -30,7 +30,7 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 
 `QA-army/skills` stays a standalone, zero-build repository so coding agents can mount `skills/*/SKILL.md` cleanly without cloning worker or browser code:
 
-- **Control plane adapters:** Pair these skills with [`QA-army/cli`](https://github.com/QA-army/cli) (`qa-army` / `qa`) or [`QA-army/mcp`](https://github.com/QA-army/mcp) (`stdio` MCP server).
+- **Control plane adapters:** Pair these skills with [`QA-army/cli`](https://github.com/QA-army/cli) (`qa-army` / `qa`) or [`QA-army/mcp`](https://github.com/QA-army/mcp) (hosted OAuth 2.1 Streamable HTTP at `https://mcp.qa.army/mcp` and local `stdio` MCP server).
 - **Rung 0 — Open Source (`$0` MIT):** [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (local UI, `Temporal`, memory, `e2e`/`Midscene` runners) + [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) (`odr` `$0` browser, iOS Simulator, and Android sessions).
 - **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** `$0` Free (`10` saved Tests + `100` one-time Cloud Runs), Hobby (`$39/mo`, `150` Runs/mo), Startup (`$149/mo`, `750` Runs/mo), and Boost (`$499/mo`, `3,000` Runs/mo).
 - **Rung 4 — Perirun Sovereign Edge ([perirun.com](https://perirun.com)):** Air-gapped perimeter verification inside your own VPC or on-prem hardware (`Talk to us`).

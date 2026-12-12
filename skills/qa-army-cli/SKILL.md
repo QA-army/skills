@@ -123,7 +123,7 @@ qa-army prs amend-intent --verification prv_... --request-key amend-001 --input 
 
 | Plan | Price | Included Cloud Runs | Saved Tests |
 | --- | --- | --- | --- |
-| Free | $0 (no card) | 100 one-time | 10 |
+| Free | $0 (no card) | 100/month (30-day retention) | 10 |
 | Hobby | $39/month ($390/year) | 150/month | Unlimited |
 | Startup | $149/month ($1,490/year) | 750/month | Unlimited |
 | Boost | $499/month ($4,990/year) | 3,000/month | Unlimited |

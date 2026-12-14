@@ -23,7 +23,7 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 | **QA.army CLI skill** | [`skills/qa-army-cli/SKILL.md`](skills/qa-army-cli/SKILL.md) | Agent authentication (`qa-army auth agent-register`), capability discovery, Project/Group/Test lifecycle, and terminal Run receipts | **Available** |
 | **Test-writing skill** | [`skills/qa-army-test-writing/SKILL.md`](skills/qa-army-test-writing/SKILL.md) | Selecting one high-value user journey, separating `act` from observable `assert` steps, keeping secrets in Test Accounts, and saving via OpenAPI | **Available** |
 | **Agentic PR QA setup contract** | [`contracts/setup-pr-qa.md`](contracts/setup-pr-qa.md) | One-approval setup prompt for QA.army Cloud (`$0` Free plan: **10 saved Tests + 100 Cloud Runs / month** (30-day retention), no credit card) | **Available** |
-| **Self-hosted Rung 0 skill** | `skills/qa-army-self-host/SKILL.md` | Booting self-hosted MIT [`QA-army/qa.army`](https://github.com/QA-army/qa.army) + [`open-device-router`](https://github.com/QA-army/open-device-router) (`odr`) locally at `$0` | **Planned (with `qa.army` `v0.1`)** |
+| **Self-hosted Rung 0 skill** | `skills/qa-army-self-host/SKILL.md` | Booting self-hosted `AGPL-3.0-only` [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (`MIT` subpackages per `NOTICE`) + [`open-device-router`](https://github.com/QA-army/open-device-router) (`odr`, `MIT`) locally at `$0` | **Planned (with `qa.army` `v0.1`)** |
 | **PR regression & Fix-PR triage skill** | `skills/qa-army-pr-triage/SKILL.md` | Inspecting PR failure receipts and reviewing server-verified draft fix PRs before human merge | **Planned (rollout)** |
 
 ## How `skills` fits in the QA.army & Perirun surface
@@ -31,9 +31,10 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 `QA-army/skills` stays a standalone, zero-build repository so coding agents can mount `skills/*/SKILL.md` cleanly without cloning worker or browser code:
 
 - **Control plane adapters:** Pair these skills with [`QA-army/cli`](https://github.com/QA-army/cli) (`qa-army` / `qa`) or [`QA-army/mcp`](https://github.com/QA-army/mcp) (hosted OAuth 2.1 Streamable HTTP at `https://mcp.qa.army/mcp` and local `stdio` MCP server).
-- **Rung 0 — Open Source (`$0` MIT):** [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (local UI, `Temporal`, memory, `e2e`/`Midscene` runners) + [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) (`odr` `$0` browser, iOS Simulator, and Android sessions).
-- **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** `$0` Free (`10` saved Tests + `100` Cloud Runs/mo, `30-day` retention), Hobby (`$39/mo`, `150` Runs/mo), Startup (`$149/mo`, `750` Runs/mo), and Boost (`$499/mo`, `3,000` Runs/mo).
+- **Rung 0 — Open Source (`$0`):** [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (`AGPL-3.0-only` root, `MIT` subpackages per `NOTICE`: local UI, `Temporal`, memory, `e2e`/`Midscene` runners) + [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) (`MIT`, `odr` `$0` browser, iOS Simulator, and Android sessions).
+- **Rung 1–3 — QA.army Cloud ([www.qa.army](https://www.qa.army/pricing)):** `$0` Free (`10` saved Tests + `100` Cloud Runs/mo renewing monthly, `2` managed concurrent, `30-day` retention), Hobby (`$39/mo`, `150` Runs/mo, `2` managed concurrent, `90-day` retention), Startup (`$149/mo`, `750` Runs/mo, `5` managed concurrent, `180-day` retention), and Boost (`$499/mo`, `3,000` Runs/mo, `15` managed concurrent, `365-day` retention). BYOK concurrency is uncapped across all plans.
 - **Rung 4 — Perirun Sovereign Edge ([perirun.com](https://perirun.com)):** Air-gapped perimeter verification inside your own VPC or on-prem hardware (`Talk to us`).
+- **Community & Support:** [QA.army Discord](https://discord.gg/8RVerm2eF).
 
 ## Contributing
 

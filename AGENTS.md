@@ -13,8 +13,8 @@ Operating contract for coding agents and maintainers working in `QA-army/skills`
 `QA-army/skills` is the standalone, zero-build public repository for installable Agent Skills and shared setup prompts:
 
 1. **Standard `skills/<skill-name>/SKILL.md` layout:** Keep every skill directly discoverable by `gh skill install QA-army/skills`, `npx skills add QA-army/skills`, Claude Code, Codex, Cursor, and GitHub Copilot, with valid YAML frontmatter (`name`, `description`, `license`).
-2. **Shared setup contract (`contracts/setup-pr-qa.md`):** Canonical handoff prompt shared across product onboarding and marketing surfaces, including exact Free-plan terms (`10` saved Tests and `100` Cloud Runs per month, `30-day` retention, `$0`, no credit card, renews monthly).
-3. **Cross-rung alignment:** Keep skill instructions accurate for `https://api.qa.army` Cloud today, and add Rung 0 local [`QA-army/qa.army`](https://github.com/QA-army/qa.army) / [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) workflows only as their matching CLI/MCP/OpenAPI endpoints ship.
+2. **Shared setup contract (`contracts/setup-pr-qa.md`):** Canonical handoff prompt shared across product onboarding and marketing surfaces, including exact Free-plan terms (`10` saved Tests and `100` Cloud Runs per month, `2` managed concurrent, uncapped BYOK concurrency, `30-day` retention, `$0`, no credit card, renews monthly).
+3. **Cross-rung alignment:** Keep skill instructions accurate for `https://api.qa.army` Cloud today, and add Rung 0 local [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (`AGPL-3.0-only` root, `MIT` subpackages per `NOTICE`) / [`QA-army/open-device-router`](https://github.com/QA-army/open-device-router) (`MIT`) workflows only as their matching CLI/MCP/OpenAPI endpoints ship. Community Discord: https://discord.gg/8RVerm2eF.
 
 ## Non-negotiable rules
 

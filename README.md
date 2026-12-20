@@ -23,8 +23,22 @@ Using a prompt-only agent? Point it directly at [qa.army/skill.md](https://qa.ar
 | **QA.army CLI skill** | [`skills/qa-army-cli/SKILL.md`](skills/qa-army-cli/SKILL.md) | Agent authentication (`qa-army auth agent-register`), capability discovery, Project/Group/Test lifecycle, and terminal Run receipts | **Available** |
 | **Test-writing skill** | [`skills/qa-army-test-writing/SKILL.md`](skills/qa-army-test-writing/SKILL.md) | Selecting one high-value user journey, separating `act` from observable `assert` steps, keeping secrets in Test Accounts, and saving via OpenAPI | **Available** |
 | **Agentic PR QA setup contract** | [`contracts/setup-pr-qa.md`](contracts/setup-pr-qa.md) | One-approval setup prompt for QA.army Cloud (`$0` Free plan: **10 saved Tests + 100 Cloud Runs / month** (30-day retention), no credit card) | **Available** |
+| **Grok Build / Grok Bot plugin** | [`.grok-plugin/plugin.json`](.grok-plugin/plugin.json) | Packages the hosted OAuth MCP server ([`.mcp.json`](.mcp.json) → `https://mcp.qa.army/mcp`), [`commands/setup-qa-army.md`](commands/setup-qa-army.md), [`agents/qa-army-bot.md`](agents/qa-army-bot.md), and the skills below | **Available** |
 | **Self-hosted Rung 0 skill** | `skills/qa-army-self-host/SKILL.md` | Booting self-hosted `AGPL-3.0-only` [`QA-army/qa.army`](https://github.com/QA-army/qa.army) (`MIT` subpackages per `NOTICE`) + [`open-device-router`](https://github.com/QA-army/open-device-router) (`odr`, `MIT`) locally at `$0` | **Planned (with `qa.army` `v0.1`)** |
 | **PR regression & Fix-PR triage skill** | `skills/qa-army-pr-triage/SKILL.md` | Inspecting PR failure receipts and reviewing server-verified draft fix PRs before human merge | **Planned (rollout)** |
+
+## Grok Build / Grok Bot plugin
+
+This repository includes a standard Grok plugin manifest so Grok Build and compatible plugin clients can install QA.army's hosted OAuth MCP server (`https://mcp.qa.army/mcp`), setup command, bot agent definition, and skills together:
+
+- `.grok-plugin/plugin.json` — Plugin manifest (`name: "qa-army"`, `license: "MIT"`).
+- `.mcp.json` — Streamable HTTP OAuth MCP server config pointing to `https://mcp.qa.army/mcp`.
+- `commands/setup-qa-army.md` — One-approval `/setup-qa-army` command to discover the app URL, authenticate, author one plain-language Test, and execute one Cloud Run with evidence.
+- `agents/qa-army-bot.md` — Focused QA.army agent persona wired to the 18 shipped MCP tools on `https://mcp.qa.army/mcp`.
+
+```sh
+grok plugin install qa-army --trust
+```
 
 ## How `skills` fits in the QA.army & Perirun surface
 

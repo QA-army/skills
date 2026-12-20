@@ -1,0 +1,14 @@
+{
+  "name": "qa-army",
+  "version": "1.0.0",
+  "description": "Plain-language QA testing for web apps via QA.army: hosted OAuth MCP server, one-approval setup command, test-writing skills, and evidence-backed Run verdicts.",
+  "author": {
+    "name": "QA.army",
+    "url": "https://qa.army"
+  },
+  "homepage": "https://qa.army",
+  "repository": "https://github.com/QA-army/skills",
+  "license": "MIT",
+  "keywords": ["qa-army", "qa.army", "qa-army-mcp", "qa-army-cli"],
+  "mcpServers": ".mcp.json"
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "qa-army": {
+      "serverUrl": "https://mcp.qa.army/mcp"
+    }
+  }
+}

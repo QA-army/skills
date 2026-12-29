@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qa-army",
+  "version": "1.0.0",
+  "description": "Verification infrastructure for cloud agents and verification cloud for small software teams. Run plain-language Web, iOS, and Android E2E tests and inspect evidence-backed Run and PR verdicts via QA.army.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "presentation": {
+        "icon": "./assets/logo.png",
+        "displayName": "QA.army"
+      },
+      "auth": {
+        "type": "oauth"
+      }
+    }
+  }
+}

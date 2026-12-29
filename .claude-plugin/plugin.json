@@ -1,0 +1,26 @@
+{
+  "name": "qa-army",
+  "displayName": "QA.army",
+  "version": "1.0.0",
+  "description": "Verification cloud for small software teams and cloud agents. Run plain-language Web, iOS, and Android E2E tests, Cloud Runs, and GitHub PR verification via QA.army.",
+  "author": {
+    "name": "QA.army",
+    "email": "engineering@qa.army",
+    "url": "https://www.qa.army"
+  },
+  "homepage": "https://www.qa.army",
+  "privacyPolicyUrl": "https://www.qa.army/privacy",
+  "repository": "https://github.com/QA-army/skills",
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "e2e",
+    "verification",
+    "pull-request",
+    "browser-testing",
+    "mobile-testing",
+    "qa-army"
+  ],
+  "mcpServers": "./.mcp.json"
+}

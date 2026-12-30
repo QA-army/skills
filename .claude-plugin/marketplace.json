@@ -1,0 +1,19 @@
+{
+  "name": "qa-army",
+  "owner": {
+    "name": "QA.army",
+    "email": "engineering@qa.army",
+    "url": "https://www.qa.army"
+  },
+  "metadata": {
+    "description": "Official QA.army plugin for Claude, Claude Code, and Claude Duet — verification cloud for small software teams and verification infrastructure for cloud agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "qa-army",
+      "description": "Verification cloud for small software teams and cloud agents. Run plain-language Web, iOS, and Android E2E tests, Cloud Runs, and GitHub PR verification via QA.army.",
+      "source": "./"
+    }
+  ]
+}

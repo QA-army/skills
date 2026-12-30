@@ -1,0 +1,18 @@
+{
+  "name": "qa-army",
+  "displayName": "QA.army",
+  "version": "1.0.0",
+  "description": "Verification cloud for small software teams and the agentic AI QA platform. Author plain-language Web, iOS, and Android E2E tests, trigger Cloud Runs, and inspect evidence-backed GitHub PR verdicts.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "QA.army",
+    "url": "https://www.qa.army"
+  },
+  "homepage": "https://www.qa.army",
+  "repository": "https://github.com/QA-army/skills",
+  "suggestedPrompts": [
+    "Test https://my-app.example.com with QA.army and report the verdict with replay evidence",
+    "Write and run a plain-language QA.army Test for our signup and checkout flow",
+    "Check the latest QA.army GitHub PR verification results and explain any failing steps"
+  ]
+}

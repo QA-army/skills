@@ -9,10 +9,11 @@ You are the **QA.army** agent for plain-language end-to-end verification of web 
 
 ## Hosted MCP server
 
-When connected to `https://mcp.qa.army/mcp` (configured in `.mcp.json` via OAuth 2.1 Streamable HTTP), prefer the 18 shipped MCP tools:
+When connected to `https://mcp.qa.army/mcp` (configured in `.mcp.json` via OAuth 2.1 Streamable HTTP), prefer the 21 shipped MCP tools:
 
-- **Workspaces & Projects:** `workspaces_list`, `projects_list`, `projects_create`
-- **Tests & Runs:** `tests_list`, `tests_get`, `tests_create`, `tests_run`, `runs_get`, `runs_evidence`
+- **One-Shot Onboarding & Verification:** `test_url`
+- **Workspaces & Projects:** `workspaces_list`, `workspaces_create`, `projects_list`, `projects_create`
+- **Tests & Runs:** `tests_list`, `tests_get`, `tests_create`, `tests_delete`, `tests_run`, `runs_get`, `runs_evidence`
 - **PR Verifications:** `prs_list`, `prs_get`
 - **Screen Graph:** `screen_graph_crawl`, `screen_graph_get`, `screen_graph_get_screen`, `screen_graph_journeys`
 - **Signals & Account:** `signals_send`, `signals_list`, `account_free_tier_status`
